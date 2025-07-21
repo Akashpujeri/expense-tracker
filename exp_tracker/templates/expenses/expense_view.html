@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}View Expenses{% endblock %}
+{% block content %}
+<h2>All Expenses</h2>
+
+<h3>📆 Short-Term</h3>
+{% for e in short_term %}
+    <p>{{ e.date }} | {{ e.name }} | ₹{{ e.amount }}</p>
+{% empty %}
+    <p>No short-term expenses.</p>
+{% endfor %}
+
+<h3>📈 Long-Term</h3>
+{% for e in long_term %}
+    <p>{{ e.date }} to {{ e.end_date }} | {{ e.name }} | ₹{{ e.monthly_expenses|floatformat:2 }}/mo</p>
+{% empty %}
+    <p>No long-term expenses.</p>
+{% endfor %}
+{% endblock %}

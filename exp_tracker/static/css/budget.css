@@ -1,0 +1,117 @@
+/* Budget Page CSS (Clean, Responsive, and Navbar-Compatible) */
+/*@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');*/
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  background: none;
+  color: #111827;
+}
+
+/* Container */
+.budget-container {
+  max-width: 500px;
+  margin: 100px auto 40px auto; /* Push down from fixed navbar if needed */
+  padding: 30px;
+  border-radius: 16px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  animation: fadeIn 0.4s ease;
+}
+
+/* Heading */
+.budget-container h2 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Form */
+.budget-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.budget-form label {
+  font-weight: 500;
+  margin-bottom: 4px;
+  display: block;
+}
+
+.budget-form input[type="number"],
+.budget-form select {
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 15px;
+  width: 100%;
+  background-color: #f9fafb;
+  transition: border-color 0.3s ease;
+}
+
+.budget-form input:focus,
+.budget-form select:focus {
+  border-color: #6366f1;
+  outline: none;
+}
+
+/* Button */
+.budget-form button {
+  padding: 12px;
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.budget-form button:hover {
+  background-color: #4f46e5;
+}
+
+/* Messages */
+.success-message,
+.error-message {
+  text-align: center;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.success-message {
+  background-color: #ecfdf5;
+  color: #10b981;
+}
+
+.error-message {
+  background-color: #fef2f2;
+  color: #ef4444;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .budget-container {
+    margin: 80px 20px;
+    padding: 25px;
+  }
+}

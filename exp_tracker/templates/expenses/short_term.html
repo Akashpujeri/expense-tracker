@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/short_term.css' %}">
+{% endblock %}
+<h2>Short-Term Expenses</h2>
+{% for expense in expenses %}
+  <div class="expense-card">
+    <span>{{ expense.name }} - ₹{{ expense.amount }} on {{ expense.date }}</span>
+    
+    <div class="expense-actions">
+      <a href="{% url 'edit_expense' expense.id %}" class="btn btn-edit">Edit</a>
+      <a href="{% url 'delete_expense' expense.id %}" class="btn btn-delete" onclick="return confirm('Are you sure you want to delete this expense?');">Delete</a>
+    </div>
+  </div>
+{% empty %}
+  <p>No short-term expenses found.</p>
+{% endfor %}
+{% endblock %}

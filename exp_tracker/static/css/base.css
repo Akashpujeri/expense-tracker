@@ -1,0 +1,149 @@
+/* ---------- Global Styles ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: #f9fafb;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;              /* Stick to the top */
+  top: 0;
+  left: 0;
+  width: 100%;                  /* Full width */
+  background: white;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 999;                 /* On top of everything */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  border-radius: 0;             /* Remove rounded edges */
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #4f46e5;
+  display: flex;
+  align-items: center;
+}
+
+.logo::before {
+  content: "💰";
+  font-size: 1.3rem;
+  margin-right: 8px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-links li a,
+.navbar button {
+  text-decoration: none;
+  color: #374151;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  font-size: 1rem;
+}
+
+.nav-links li a:hover,
+.navbar button:hover {
+  background-color: #e0e7ff;
+  color: #1e40af;
+}
+
+.navbar form {
+  display: inline;
+}
+
+/* ---------- Container ---------- */
+
+.container {
+  max-width: 1000px;
+  margin: 6rem auto 2rem auto; /* <-- Increased top margin to offset navbar */
+  padding: 1rem 2rem;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------- Messages ---------- */
+.messages {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+.messages li {
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.messages li.success {
+  background-color: #d1fae5;
+  color: #065f46;
+}
+
+.messages li.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.messages li.warning {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.messages li.info {
+  background-color: #e0f2fe;
+  color: #0369a1;
+}
+
+/* ---------- Responsive Design ---------- */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    top: 0;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+  }
+
+  .nav-links li {
+    width: 100%;
+  }
+
+  .nav-links li a,
+  .navbar button {
+    width: 100%;
+    text-align: left;
+  }
+
+  .container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+}

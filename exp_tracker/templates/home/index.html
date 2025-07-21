@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Home - Expense Tracker{% endblock %}
+{% block content %}
+<div class="home-page">
+    <h2>Welcome to Expense Tracker!</h2>
+    {% if user.is_authenticated %}
+        <p>Hello, {{ user.username }}. Go to your <a href="{% url 'expenses' %}">Expense Dashboard</a>.</p>
+    {% else %}
+        <p>Please <a href="{% url 'login' %}">Login</a> or <a href="{% url 'register' %}">Register</a> to continue.</p>
+    {% endif %}
+</div>
+{% endblock %}
