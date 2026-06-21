@@ -1,0 +1,100 @@
+name: Deploy Expense Tracker
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-expense-tracker
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    environment: production
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify Docker tools
+        run: |
+          docker --version
+          docker compose version
+
+      - name: Create environment file
+        env:
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_URL }}
+        run: |
+          cat > .env <<EOF
+          SECRET_KEY=${SECRET_KEY}
+          DEBUG=False
+          ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+          CORS_ALLOWED_ORIGINS=http://localhost,http://localhost:80
+          CSRF_TRUSTED_ORIGINS=http://localhost,http://localhost:80
+          CELERY_BROKER_URL=redis://redis:6379/0
+          VITE_API_BASE_URL=${VITE_API_BASE_URL}
+          EOF
+
+      - name: Stop previous deployment
+        run: |
+          docker compose down || true
+
+      - name: Build and start services
+        run: |
+          docker compose up --build -d
+
+      - name: Wait for backend health
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost:8000/api/ >/dev/null; then
+              echo "Backend is healthy"
+              exit 0
+            fi
+            echo "Waiting for backend... ($i/30)"
+            sleep 5
+          done
+          echo "Backend did not become ready in time"
+          exit 1
+
+      - name: Wait for frontend health
+        run: |
+          for i in {1..30}; do
+            if curl -fsS http://localhost/ >/dev/null; then
+              echo "Frontend is healthy"
+              exit 0
+            fi
+            echo "Waiting for frontend... ($i/30)"
+            sleep 5
+          done
+          echo "Frontend did not become ready in time"
+          exit 1
+
+      - name: Run database migrations
+        run: |
+          docker compose exec -T backend python manage.py migrate
+
+      - name: Collect static files
+        run: |
+          docker compose exec -T backend python manage.py collectstatic --noinput
+
+      - name: Show container status
+        run: |
+          docker compose ps
+
+      - name: Show logs on failure
+        if: failure()
+        run: |
+          docker compose logs --no-color
+
+      - name: Cleanup on success
+        if: success()
+        run: |
+          docker image prune -f || true
