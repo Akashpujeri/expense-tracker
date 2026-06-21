@@ -1,47 +1,58 @@
-# 💰 Django Expense Tracker
+# 💰 Expense Tracker Monorepo
 
-A modern **Expense Tracker** built with Django that helps users easily log, track, and manage their daily expenses, with built-in support for categories, budgets, and alerts.
+This project is now organized into two separate parts:
 
----
-
-## 🔥 Features
-
-- ✅ User authentication (register/login)
-- ✅ Quick expense entry
-- ✅ Category selection (Food, Travel, Shopping, etc.)
-- ✅ Monthly budget tracking with alerts
-- ✅ Receipt upload with OCR support
-- ✅ Admin dashboard with request and user management
-- ✅ REST API using Django REST Framework
+- **Backend**: Django + Django REST Framework API
+- **Frontend**: React.js client
 
 ---
 
-## / In Progress Features
+## 📁 Project Structure
 
-- 🔄 **Mobile-friendly design** (Responsive layout improvements coming soon)
-- 🔄 **Smartwatch-style UI & Vibration Feedback** (Planned with PWA & Web Vibration API)
-- 🔄 **Leaflet.js Integration** for location tagging
-- 🔄 **Celery + Redis** for recurring alerts and reminders
-- 🔄 **Razorpay** for tracking payments (test mode)
+- [backend](backend/) — API server, models, serializers, and business logic
+- [frontend](frontend/) — React application for the UI
 
 ---
 
 ## 🛠️ Tech Stack
 
-- **Backend**: Django 5.x
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Database**: SQLite (local), PostgreSQL (for production)
-- **Additional Tools**:
-  - Django REST Framework
-  - OCR with Tesseract or GPT-4 Vision
-  - Crispy Forms, Widget Tweaks
-  - PWA-ready structure (optional)
+- **Backend**: Django 5, DRF, SQLite/PostgreSQL
+- **Frontend**: React.js, Vite
+- **Other tools**: Celery, Redis, OCR support, Plotly
 
 ---
 
 ## 🚀 Getting Started
 
-1. **Clone the repo**  
+### Backend
+
 ```bash
-git clone https://github.com/YOUR_USERNAME/django-expense-tracker.git
-cd django-expense-tracker
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## 🔗 Expected URLs
+
+- Backend API: http://localhost:8000/api/
+- Frontend app: http://localhost:5173/
+
+---
+
+## ✅ Notes
+
+- The backend is still responsible for authentication, expense data, and OCR-related logic.
+- The frontend should consume the API from the backend instead of rendering server templates.

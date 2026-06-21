@@ -5,6 +5,7 @@ __pycache__/
 
 # Virtual environment
 venv/
+.venv/
 .env
 
 # Django stuff
@@ -12,6 +13,11 @@ venv/
 db.sqlite3
 /staticfiles/
 /media/
+
+# Frontend
+node_modules/
+dist/
+build/
 
 # VS Code
 .vscode/
